@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-poppins);
+  --font-mono: var(--font-poppins);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +19,37 @@
   }
 }
 
+@layer utilities {
+ .clip-custom {
+   clip-path: polygon(0% 0%, 40px 100%, 100% 100%, 100% 0%);
+ }
+}
+
+@layer components {
+  .btn-hover-effect {
+    @apply relative;
+  }
+
+
+  .btn-hover-effect::after,
+  .btn-hover-effect-border::after {
+    @apply absolute inset-0 border-current content-[''] duration-200;
+  }
+
+  /* Setup Bottom */
+  .btn-hover-effect::after {
+    @apply border-b-2 border-b-red-600 scale-x-0 transition-all origin-bottom;
+  }
+
+  /* Hover X */
+  .btn-hover-effect:hover::after {
+    @apply scale-x-100;
+  }
+
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins);
 }
